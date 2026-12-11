@@ -1,0 +1,29 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. CUSTINFO.
+       DATA DIVISION.
+       LINKAGE SECTION.
+       01 LK-CUSTOMER-ID     PIC X(5).
+       01 LK-CUSTOMER-NAME   PIC X(30).
+       01 LK-CUSTOMER-STATUS PIC X.
+       PROCEDURE DIVISION USING
+           LK-CUSTOMER-ID
+           LK-CUSTOMER-NAME
+           LK-CUSTOMER-STATUS.
+       LOOKUP-CUSTOMER.
+           MOVE SPACES TO LK-CUSTOMER-NAME
+           MOVE "I" TO LK-CUSTOMER-STATUS
+           EVALUATE LK-CUSTOMER-ID
+               WHEN "C1001"
+                   MOVE "ALEX MORGAN" TO LK-CUSTOMER-NAME
+                   MOVE "A" TO LK-CUSTOMER-STATUS
+               WHEN "C1002"
+                   MOVE "JAMIE TAYLOR" TO LK-CUSTOMER-NAME
+                   MOVE "A" TO LK-CUSTOMER-STATUS
+               WHEN "C1003"
+                   MOVE "RILEY SHAH" TO LK-CUSTOMER-NAME
+                   MOVE "B" TO LK-CUSTOMER-STATUS
+               WHEN OTHER
+                   MOVE "UNKNOWN CUSTOMER" TO LK-CUSTOMER-NAME
+                   MOVE "N" TO LK-CUSTOMER-STATUS
+           END-EVALUATE
+           GOBACK.
